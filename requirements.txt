@@ -1,0 +1,6 @@
+owlready2
+networkx
+matplotlib
+numpy
+rdflib
+

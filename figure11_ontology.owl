@@ -1,0 +1,836 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/figure11#"
+     xml:base="http://example.org/figure11"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.org/figure11">
+        <rdfs:comment xml:lang="en">Semantic description of Figure 1.1 (Chapter 2): 5 top-level classes, 16 subclasses, 7 object properties, 5 data properties, 29 individuals. Assumption: the shore AIS station that feeds the VTS centre is omitted, as in Figure 1.1. Assumption: in transit all eight systems are used; in berthing all systems except the VTS centre are used, because berthing relies on the port&apos;s berthing and mooring services rather than on maritime traffic control (ENISA 2019), while AIS stays in operation at all times (IMO).</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/figure11#canSpoof -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#canSpoof">
+        <rdfs:domain rdf:resource="http://example.org/figure11#Attacker"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Medium that the attacker can falsify.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Spoofing, Wu et al. (2020); Kessler et al. (2018)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasInput -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#hasInput">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Medium that the system receives.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Input medium, Kougiatsos et al. (2025)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasOutput -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#hasOutput">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Medium that the system sends.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Output medium, Kougiatsos et al. (2025)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasTraffic -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#hasTraffic">
+        <rdfs:domain rdf:resource="http://example.org/figure11#VTSCentre"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#Vessel"/>
+        <rdfs:comment xml:lang="en">Vessel in the traffic that the VTS centre monitors.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">VTS as a traffic monitoring system, ENISA (2019)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/figure11#locatedOn -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#locatedOn">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#Platform"/>
+        <rdfs:comment xml:lang="en">Platform on which the system is installed.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">isHostedBy, W3C Semantic Sensor Network Ontology (2017)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/figure11#operatedBy -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#operatedBy">
+        <rdfs:domain rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#Actor"/>
+        <rdfs:comment xml:lang="en">Actor that runs the system.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/figure11#usedIn -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/figure11#usedIn">
+        <rdfs:domain rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:range rdf:resource="http://example.org/figure11#OperationalMode"/>
+        <rdfs:comment xml:lang="en">Operational mode in which the system is used.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kougiatsos et al. (2025)</rdfs:seeAlso>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/figure11#hasCourse -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/figure11#hasCourse">
+        <rdfs:domain rdf:resource="http://example.org/figure11#AISReport"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                <owl:withRestrictions rdf:parseType="Collection">
+                    <rdf:Description>
+                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minInclusive>
+                    </rdf:Description>
+                    <rdf:Description>
+                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">360.0</xsd:maxExclusive>
+                    </rdf:Description>
+                </owl:withRestrictions>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment xml:lang="en">Course over ground: direction in which the vessel moves, in degrees.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018); ITU-R M.1371-5 (2014)</rdfs:seeAlso>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasLatitude -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/figure11#hasLatitude">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/figure11#AISReport"/>
+                    <rdf:Description rdf:about="http://example.org/figure11#Position"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="en">Latitude of the vessel, in degrees.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018); ITU-R M.1371-5 (2014)</rdfs:seeAlso>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasLongitude -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/figure11#hasLongitude">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/figure11#AISReport"/>
+                    <rdf:Description rdf:about="http://example.org/figure11#Position"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="en">Longitude of the vessel, in degrees.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018); ITU-R M.1371-5 (2014)</rdfs:seeAlso>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasMMSI -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/figure11#hasMMSI">
+        <rdfs:domain rdf:resource="http://example.org/figure11#AISReport"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Maritime Mobile Service Identity of the vessel.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Li et al. (2024)</rdfs:seeAlso>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/figure11#hasSpeed -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/figure11#hasSpeed">
+        <rdfs:domain rdf:resource="http://example.org/figure11#AISReport"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                <owl:withRestrictions rdf:parseType="Collection">
+                    <rdf:Description>
+                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minInclusive>
+                    </rdf:Description>
+                    <rdf:Description>
+                        <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">102.2</xsd:maxInclusive>
+                    </rdf:Description>
+                </owl:withRestrictions>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment xml:lang="en">Speed over ground: magnitude of the vessel&apos;s velocity, in knots.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018); ITU-R M.1371-5 (2014)</rdfs:seeAlso>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/figure11#AISReport -->
+
+    <owl:Class rdf:about="http://example.org/figure11#AISReport">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Identity, position, course and speed of a vessel.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#AISTransponder -->
+
+    <owl:Class rdf:about="http://example.org/figure11#AISTransponder">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Actor -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Actor">
+        <rdfs:comment xml:lang="en">Organisation or person that owns, runs or attacks a system.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019); Kessler et al. (2018)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Attacker -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Attacker">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Actor"/>
+        <rdfs:comment xml:lang="en">Actor who tries to make a system behave in a way it was not designed for.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#GNSSOperator -->
+
+    <owl:Class rdf:about="http://example.org/figure11#GNSSOperator">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Actor"/>
+        <rdfs:comment xml:lang="en">Organisation that runs the GNSS satellites through the control segment.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Wu et al. (2020)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#GNSSReceiver -->
+
+    <owl:Class rdf:about="http://example.org/figure11#GNSSReceiver">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#GNSSSatellites -->
+
+    <owl:Class rdf:about="http://example.org/figure11#GNSSSatellites">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#GNSSSignal -->
+
+    <owl:Class rdf:about="http://example.org/figure11#GNSSSignal">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Radio signal carrying a ranging code and a navigation message, from which a receiver computes its position, velocity and time.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Wu et al. (2020)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Medium -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Medium">
+        <rdfs:comment xml:lang="en">Information carried by a connection from one system to another.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kougiatsos et al. (2025)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#NavigationSystem -->
+
+    <owl:Class rdf:about="http://example.org/figure11#NavigationSystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#OperationalMode -->
+
+    <owl:Class rdf:about="http://example.org/figure11#OperationalMode">
+        <rdfs:comment xml:lang="en">Part of a vessel&apos;s mission during which its systems are used in a given way.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kougiatsos et al. (2025)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Platform -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Platform">
+        <rdfs:comment xml:lang="en">Entity that hosts systems.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">W3C Semantic Sensor Network Ontology (2017)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#PortAuthority -->
+
+    <owl:Class rdf:about="http://example.org/figure11#PortAuthority">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Actor"/>
+        <rdfs:comment xml:lang="en">Public authority that maintains the port infrastructure and oversees the safety and security of port and ship operations.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Position -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Position">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Latitude and longitude of a vessel.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">Kessler et al. (2018)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#ShipCrew -->
+
+    <owl:Class rdf:about="http://example.org/figure11#ShipCrew">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Actor"/>
+        <rdfs:comment xml:lang="en">Master and crew hired by the shipowner to operate the vessel.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Shore -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Shore">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Platform"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Space -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Space">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Platform"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#System -->
+
+    <owl:Class rdf:about="http://example.org/figure11#System">
+        <rdfs:comment xml:lang="en">Equipment that produces, transmits or uses information.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">W3C Semantic Sensor Network Ontology (2017)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#TrafficInformation -->
+
+    <owl:Class rdf:about="http://example.org/figure11#TrafficInformation">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Medium"/>
+        <rdfs:comment xml:lang="en">Information on the traffic situation in the VTS area.</rdfs:comment>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#VTSCentre -->
+
+    <owl:Class rdf:about="http://example.org/figure11#VTSCentre">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#System"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/figure11#Vessel -->
+
+    <owl:Class rdf:about="http://example.org/figure11#Vessel">
+        <rdfs:subClassOf rdf:resource="http://example.org/figure11#Platform"/>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/figure11#aisSpoofer -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#aisSpoofer">
+        <rdf:type rdf:resource="http://example.org/figure11#Attacker"/>
+        <canSpoof rdf:resource="http://example.org/figure11#d05"/>
+        <canSpoof rdf:resource="http://example.org/figure11#d06"/>
+        <rdfs:label xml:lang="en">AIS spoofer</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#aisTransponderA -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#aisTransponderA">
+        <rdf:type rdf:resource="http://example.org/figure11#AISTransponder"/>
+        <hasInput rdf:resource="http://example.org/figure11#d04"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d05"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d06"/>
+        <locatedOn rdf:resource="http://example.org/figure11#vesselA"/>
+        <operatedBy rdf:resource="http://example.org/figure11#crewA"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">AIS transponder A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#aisTransponderB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#aisTransponderB">
+        <rdf:type rdf:resource="http://example.org/figure11#AISTransponder"/>
+        <hasInput rdf:resource="http://example.org/figure11#d05"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d07"/>
+        <locatedOn rdf:resource="http://example.org/figure11#vesselB"/>
+        <operatedBy rdf:resource="http://example.org/figure11#crewB"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">AIS transponder B</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#berthing -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#berthing">
+        <rdf:type rdf:resource="http://example.org/figure11#OperationalMode"/>
+        <rdfs:comment xml:lang="en">Assumption: the VTS centre is not used in berthing, which relies on the port&apos;s berthing and mooring services (ENISA 2019); the AIS transponders stay in use, since AIS is kept in operation at all times (IMO).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Mode in which the vessel is brought alongside and moored at its berth.</rdfs:comment>
+        <rdfs:label xml:lang="en">Berthing</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Vessel berthing services, ENISA (2019)</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#crewA -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#crewA">
+        <rdf:type rdf:resource="http://example.org/figure11#ShipCrew"/>
+        <rdfs:label xml:lang="en">Master and crew of Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#crewB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#crewB">
+        <rdf:type rdf:resource="http://example.org/figure11#ShipCrew"/>
+        <rdfs:label xml:lang="en">Master and crew of Vessel B</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d01 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d01">
+        <rdf:type rdf:resource="http://example.org/figure11#GNSSSignal"/>
+        <rdfs:label xml:lang="en">d01: GNSS signal</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d02 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d02">
+        <rdf:type rdf:resource="http://example.org/figure11#GNSSSignal"/>
+        <rdfs:label xml:lang="en">d02: GNSS signal</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d03 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d03">
+        <rdf:type rdf:resource="http://example.org/figure11#Position"/>
+        <rdfs:label xml:lang="en">d03: position of Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d04 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d04">
+        <rdf:type rdf:resource="http://example.org/figure11#Position"/>
+        <rdfs:label xml:lang="en">d04: position of Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d05 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d05">
+        <rdf:type rdf:resource="http://example.org/figure11#AISReport"/>
+        <rdfs:label xml:lang="en">d05: AIS report of Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d06 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d06">
+        <rdf:type rdf:resource="http://example.org/figure11#AISReport"/>
+        <rdfs:label xml:lang="en">d06: AIS report of Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d07 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d07">
+        <rdf:type rdf:resource="http://example.org/figure11#Position"/>
+        <rdfs:label xml:lang="en">d07: position of Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d08 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d08">
+        <rdf:type rdf:resource="http://example.org/figure11#Position"/>
+        <rdfs:label xml:lang="en">d08: position of Vessel B</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#d09 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#d09">
+        <rdf:type rdf:resource="http://example.org/figure11#TrafficInformation"/>
+        <rdfs:comment xml:lang="en">Assumption: the delivery of the traffic information to the navigation system on board is not confirmed.</rdfs:comment>
+        <rdfs:label xml:lang="en">d09: traffic information</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#gnssOperator -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#gnssOperator">
+        <rdf:type rdf:resource="http://example.org/figure11#GNSSOperator"/>
+        <rdfs:label xml:lang="en">GNSS operator</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Wu et al. (2020)</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#gnssReceiverA -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#gnssReceiverA">
+        <rdf:type rdf:resource="http://example.org/figure11#GNSSReceiver"/>
+        <hasInput rdf:resource="http://example.org/figure11#d01"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d03"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d04"/>
+        <locatedOn rdf:resource="http://example.org/figure11#vesselA"/>
+        <operatedBy rdf:resource="http://example.org/figure11#crewA"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">GNSS receiver A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#gnssReceiverB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#gnssReceiverB">
+        <rdf:type rdf:resource="http://example.org/figure11#GNSSReceiver"/>
+        <hasInput rdf:resource="http://example.org/figure11#d02"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d08"/>
+        <locatedOn rdf:resource="http://example.org/figure11#vesselB"/>
+        <operatedBy rdf:resource="http://example.org/figure11#crewB"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">GNSS receiver B</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#gnssSatellites -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#gnssSatellites">
+        <rdf:type rdf:resource="http://example.org/figure11#GNSSSatellites"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d01"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d02"/>
+        <locatedOn rdf:resource="http://example.org/figure11#space"/>
+        <operatedBy rdf:resource="http://example.org/figure11#gnssOperator"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">GNSS satellites</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#gnssSpoofer -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#gnssSpoofer">
+        <rdf:type rdf:resource="http://example.org/figure11#Attacker"/>
+        <canSpoof rdf:resource="http://example.org/figure11#d01"/>
+        <canSpoof rdf:resource="http://example.org/figure11#d02"/>
+        <rdfs:label xml:lang="en">GNSS spoofer</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#navigationSystemA -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#navigationSystemA">
+        <rdf:type rdf:resource="http://example.org/figure11#NavigationSystem"/>
+        <hasInput rdf:resource="http://example.org/figure11#d03"/>
+        <locatedOn rdf:resource="http://example.org/figure11#vesselA"/>
+        <operatedBy rdf:resource="http://example.org/figure11#crewA"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">Navigation system A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#navigationSystemB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#navigationSystemB">
+        <rdf:type rdf:resource="http://example.org/figure11#NavigationSystem"/>
+        <hasInput rdf:resource="http://example.org/figure11#d07"/>
+        <hasInput rdf:resource="http://example.org/figure11#d08"/>
+        <hasInput rdf:resource="http://example.org/figure11#d09"/>
+        <locatedOn rdf:resource="http://example.org/figure11#vesselB"/>
+        <operatedBy rdf:resource="http://example.org/figure11#crewB"/>
+        <usedIn rdf:resource="http://example.org/figure11#berthing"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:label xml:lang="en">Navigation system B</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#portAuthority -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#portAuthority">
+        <rdf:type rdf:resource="http://example.org/figure11#PortAuthority"/>
+        <rdfs:label xml:lang="en">Port authority</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">ENISA (2019)</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#shore -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#shore">
+        <rdf:type rdf:resource="http://example.org/figure11#Shore"/>
+        <rdfs:label xml:lang="en">Shore (port)</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#space -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#space">
+        <rdf:type rdf:resource="http://example.org/figure11#Space"/>
+        <rdfs:label xml:lang="en">Space</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#transit -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#transit">
+        <rdf:type rdf:resource="http://example.org/figure11#OperationalMode"/>
+        <rdfs:comment xml:lang="en">Mode in which the vessel moves within the port area.</rdfs:comment>
+        <rdfs:label xml:lang="en">Transit</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Defined for the example (Section 1.2.3)</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#vesselA -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#vesselA">
+        <rdf:type rdf:resource="http://example.org/figure11#Vessel"/>
+        <rdfs:label xml:lang="en">Vessel A</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#vesselB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#vesselB">
+        <rdf:type rdf:resource="http://example.org/figure11#Vessel"/>
+        <rdfs:label xml:lang="en">Vessel B</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/figure11#vtsCentre -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/figure11#vtsCentre">
+        <rdf:type rdf:resource="http://example.org/figure11#VTSCentre"/>
+        <hasInput rdf:resource="http://example.org/figure11#d06"/>
+        <hasOutput rdf:resource="http://example.org/figure11#d09"/>
+        <hasTraffic rdf:resource="http://example.org/figure11#vesselA"/>
+        <hasTraffic rdf:resource="http://example.org/figure11#vesselB"/>
+        <locatedOn rdf:resource="http://example.org/figure11#shore"/>
+        <operatedBy rdf:resource="http://example.org/figure11#portAuthority"/>
+        <usedIn rdf:resource="http://example.org/figure11#transit"/>
+        <rdfs:comment xml:lang="en">Assumption: the VTS centre is operated by the port authority, which acts as VTS provider within its port limits (IMO Resolution A.1158(32); MCA MGN 401; Port of Rotterdam Harbour Master&apos;s Division).</rdfs:comment>
+        <rdfs:label xml:lang="en">VTS centre</rdfs:label>
+        <rdfs:seeAlso xml:lang="en">Figure 1.1</rdfs:seeAlso>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/figure11#Actor"/>
+            <rdf:Description rdf:about="http://example.org/figure11#Medium"/>
+            <rdf:Description rdf:about="http://example.org/figure11#OperationalMode"/>
+            <rdf:Description rdf:about="http://example.org/figure11#Platform"/>
+            <rdf:Description rdf:about="http://example.org/figure11#System"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/figure11#aisSpoofer"/>
+            <rdf:Description rdf:about="http://example.org/figure11#aisTransponderA"/>
+            <rdf:Description rdf:about="http://example.org/figure11#aisTransponderB"/>
+            <rdf:Description rdf:about="http://example.org/figure11#berthing"/>
+            <rdf:Description rdf:about="http://example.org/figure11#crewA"/>
+            <rdf:Description rdf:about="http://example.org/figure11#crewB"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d01"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d02"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d03"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d04"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d05"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d06"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d07"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d08"/>
+            <rdf:Description rdf:about="http://example.org/figure11#d09"/>
+            <rdf:Description rdf:about="http://example.org/figure11#gnssOperator"/>
+            <rdf:Description rdf:about="http://example.org/figure11#gnssReceiverA"/>
+            <rdf:Description rdf:about="http://example.org/figure11#gnssReceiverB"/>
+            <rdf:Description rdf:about="http://example.org/figure11#gnssSatellites"/>
+            <rdf:Description rdf:about="http://example.org/figure11#gnssSpoofer"/>
+            <rdf:Description rdf:about="http://example.org/figure11#navigationSystemA"/>
+            <rdf:Description rdf:about="http://example.org/figure11#navigationSystemB"/>
+            <rdf:Description rdf:about="http://example.org/figure11#portAuthority"/>
+            <rdf:Description rdf:about="http://example.org/figure11#shore"/>
+            <rdf:Description rdf:about="http://example.org/figure11#space"/>
+            <rdf:Description rdf:about="http://example.org/figure11#transit"/>
+            <rdf:Description rdf:about="http://example.org/figure11#vesselA"/>
+            <rdf:Description rdf:about="http://example.org/figure11#vesselB"/>
+            <rdf:Description rdf:about="http://example.org/figure11#vtsCentre"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
